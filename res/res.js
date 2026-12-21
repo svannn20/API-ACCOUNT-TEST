@@ -17,3 +17,5 @@ const resError = (message, data) => {
 const apa = resSucces(true, "status diterima", "tes")
 
 console.log(apa);
+
+export {resSucces,resError}
