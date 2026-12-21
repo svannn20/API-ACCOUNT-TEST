@@ -1,14 +1,14 @@
-const resSucces = (status, message, data) => {
+const resSucces = (message, data) => {
     return({
-        status,
+        status: true,
         message,
         data
     });
 };
 
-const resError = (status, message, data) => {
+const resError = (message, data) => {
      return({
-        status,
+        status: false,
         message,
         data
     });
