@@ -16,7 +16,7 @@ function safeUser(user) {
 function errorHandling(err, req, res, next) {
   console.error(err);
 
-  const statusCode = err.status || 500;
+  const statusCode = err.statusCode || err.status || 500;
   const message =
     statusCode === 500 ? "Terjadi Kesalahan Pada Server" : err.message;
 
@@ -26,7 +26,7 @@ function errorHandling(err, req, res, next) {
 // function getUsers
 function getUsers(req, res, next) {
   try {
-    res.status(200).json(resSuc("Data Users", safeUser(users)));
+    res.status(200).json(resSuc("Data Users", users));
   } catch (error) {
     next(error);
   }
@@ -101,6 +101,8 @@ async function updateUser(req, res, next) {
       }
     }
 
+    const nextEmail = String(email).trim().toLowerCase();
+    const nextNama = nama !== undefined ? String(nama).trim() : foundUser.nama;
     const foundUser = users[index];
     const updatedPass = password
       ? await hashingPass(password)
@@ -108,8 +110,8 @@ async function updateUser(req, res, next) {
 
     const updatedUser = {
       id: foundUser.id,
-      nama: nama,
-      email: email,
+      nama: nextNama,
+      email: nextEmail,
       password: updatedPass,
     };
 
@@ -140,7 +142,7 @@ function deleteUser(req, res, next) {
 
     const deleteUser = users.splice(index,1);
     const deletedUser = deleteUser[0]
-    return res.status(200).json(resSuc("Data User Berhasil Dihapus",deletedUser))
+    return res.status(200).json(resSuc("Data User Berhasil Dihapus",safeUser(deletedUser)))
   } catch (error) {
     return next(error)
   }

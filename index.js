@@ -5,10 +5,10 @@ app.use(express.json());
 const PORT = 3000;
 
 // contoh penggunaan
-app.get("/users",getUsers());
+app.get("/users",getUsers);
 
 // ini buat nangkep error
-errorHandling()
+app.use(errorHandling)
 app.listen(PORT, () => {
     console.log("Server berjalan di port 3000");
 })
