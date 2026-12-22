@@ -66,7 +66,7 @@ async function postUser(req, res, next) {
       .status(200)
       .json(resSuc("Data User Berhasil Terdaftar", safeUser(createdUser)));
   } catch (error) {
-    return next(error);
+    next(error);
   }
 }
 
@@ -120,7 +120,7 @@ async function updateUser(req, res, next) {
       .status(200)
       .json(resSuc("Data User Berhasil Di Update", safeUser(updatedUser)));
   } catch (error) {
-    return next(error);
+    next(error);
   }
 }
 
@@ -146,7 +146,7 @@ function deleteUser(req, res, next) {
       .status(200)
       .json(resSuc("Data User Berhasil Dihapus", safeUser(deletedUser)));
   } catch (error) {
-    return next(error);
+    next(error);
   }
 }
 
@@ -226,7 +226,7 @@ async function updateUser2(req, res, next) {
       .status(200)
       .json(resSuc("Data User Berhasil Di Update", safeUser(updateUser)));
   } catch (error) {
-    return next(error);
+    next(error);
   }
 }
 
