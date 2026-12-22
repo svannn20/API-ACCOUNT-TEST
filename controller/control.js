@@ -1,7 +1,7 @@
 import { resSucces as resSuc, resError as resErr } from "../res/res.js";
 import users from "../data/users.js";
 import bcrypt from "bcrypt";
-const SALT = 14;
+const SALT = 11;
 
 // function Hashing Password
 async function hashingPass(pass) {
@@ -140,18 +140,14 @@ function deleteUser(req, res, next) {
       throw err;
     }
 
-    const deleteUser = users.splice(index,1);
-    const deletedUser = deleteUser[0]
-    return res.status(200).json(resSuc("Data User Berhasil Dihapus",safeUser(deletedUser)))
+    const deleteUser = users.splice(index, 1);
+    const deletedUser = deleteUser[0];
+    return res
+      .status(200)
+      .json(resSuc("Data User Berhasil Dihapus", safeUser(deletedUser)));
   } catch (error) {
-    return next(error)
+    return next(error);
   }
 }
 
-export {
-    errorHandling,
-    getUsers,
-    postUser,
-    updateUser,
-    deleteUser
-}
+export { errorHandling, getUsers, postUser, updateUser, deleteUser };
