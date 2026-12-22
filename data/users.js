@@ -2,7 +2,7 @@
 // kokoro password : kokoro0123
 // john password : johnwick11
 // amy password : amy22011
-// hiura password : hiuramihate1
+// hiura password : xiexaorue123
 const users = [
     {
         id:1,
@@ -30,9 +30,33 @@ const users = [
     },
     {
         id:5,
-        nama:"hiura",
-        email:"hiura05@gmail.com",
-        password:"$2a$11$YFCEeGvx0PDcntSW8XMgiuqQ8qKvcN4/ivEsHZ0qnBC4qAmcfOeJW"
+        nama:"xiexaorue",
+        email:"xiexaorue05@gmail.com",
+        password:"$2a$11$iyBMlJ2G6qoVfba0p2qYROMex/7RtBRtUEuzDtIsSC81uAJZMo6hu"
+    },
+    {
+        id:6,
+        nama:"sam",
+        email:"sam06@gmail.com",
+        password:"$2a$11$iyBMlJ2G6qoVfba0p2qYROMex/7RtBRtUEuzDtIsSC81uAJZMo6hu"
+    },
+    {
+        id:7,
+        nama:"joe",
+        email:"joe07@gmail.com",
+        password:"$2a$11$iyBMlJ2G6qoVfba0p2qYROMex/7RtBRtUEuzDtIsSC81uAJZMo6hu"
+    },
+    {
+        id:8,
+        nama:"timy",
+        email:"timy08@gmail.com",
+        password:"$2a$11$iyBMlJ2G6qoVfba0p2qYROMex/7RtBRtUEuzDtIsSC81uAJZMo6hu"
+    },
+    {
+        id:9,
+        nama:"budi",
+        email:"budi09@gmail.com",
+        password:"$2a$11$iyBMlJ2G6qoVfba0p2qYROMex/7RtBRtUEuzDtIsSC81uAJZMo6hu"
     },
 ];
 
