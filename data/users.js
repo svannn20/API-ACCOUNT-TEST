@@ -30,7 +30,7 @@ const users = [
     },
     {
         id:5,
-        nama:"hiura password : ",
+        nama:"hiura",
         email:"hiura05@gmail.com",
         password:"$2a$11$YFCEeGvx0PDcntSW8XMgiuqQ8qKvcN4/ivEsHZ0qnBC4qAmcfOeJW"
     },

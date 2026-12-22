@@ -70,7 +70,7 @@ async function postUser(req, res, next) {
   }
 }
 
-// function updateUser
+// function updateUser pake put
 async function updateUser(req, res, next) {
   try {
     const id = Number(req.params.id);
@@ -150,4 +150,84 @@ function deleteUser(req, res, next) {
   }
 }
 
-export { errorHandling, getUsers, postUser, updateUser, deleteUser };
+// update user pake patch
+async function updateUser2(req, res, next) {
+  try {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id <= 0) {
+      const err = new Error("Gagal ID tidak valid");
+      err.statusCode = 400;
+      throw err;
+    }
+    const index = users.findIndex((e) => e.id === id);
+    if (index === -1) {
+      const err = new Error("User Tidak Ditemukan");
+      err.statusCode = 404;
+      throw err;
+    }
+
+    const { nama, email, password } = req.body || {};
+    const updates = {};
+
+    if (nama !== undefined) {
+      const cleanNama = String(nama).trim();
+      if (!cleanNama) {
+        const err = new Error("Nama Tidak Boleh Kosong");
+        err.statusCode = 400;
+        throw err;
+      }
+      updates.nama = cleanNama;
+    }
+
+    if (email !== undefined) {
+      const cleanEmail = String(email).trim();
+      if (!cleanEmail) {
+        const err = new Error("Email Tidak Boleh Kosong");
+        err.statusCode = 400;
+        throw err;
+      }
+
+      const duplicate = users.find(
+        (e, idx) => idx !== index && e.email.toLowerCase() === cleanEmail,
+      );
+      if (duplicate) {
+        const err = new Error("Email Sudah Terdaftar Coba Lagi !");
+        err.statusCode = 409;
+        throw err;
+      }
+
+      updates.email = cleanEmail;
+    }
+    if (password !== undefined) {
+      const stringPass = String(password);
+      if (!stringPass) {
+        const err = new Error("Password Tidak Boleh Kosong");
+        err.status = 400;
+        throw err;
+      }
+      updates.password = await hashingPass(stringPass);
+    }
+
+    if (Object.keys(updates).length === 0) {
+      const err = new Error("Minimal Update satu Field");
+      err.statusCode = 400;
+      throw err;
+    }
+
+    const foundUser = users[index];
+    const updateUser = {
+      ...foundUser,
+      ...updates,
+    };
+
+    users[index] = updateUser;
+
+    return res
+      .status(200)
+      .json(resSuc("Data User Berhasil Di Update", safeUser(updateUser)));
+  } catch (error) {
+    return next(error);
+  }
+}
+
+export { errorHandling, getUsers, postUser, updateUser, updateUser2, deleteUser };
